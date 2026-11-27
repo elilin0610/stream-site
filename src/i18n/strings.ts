@@ -1,8 +1,8 @@
 export type Lang = 'en' | 'zh' | 'ja';
 
 export const langs: { id: Lang; label: string; html: string; path: string }[] = [
-  { id: 'en', label: 'EN', html: 'en', path: '/' },
-  { id: 'zh', label: '中文', html: 'zh-Hant-TW', path: '/zh/' },
+  { id: 'en', label: 'English', html: 'en', path: '/' },
+  { id: 'zh', label: '中文（繁體）', html: 'zh-Hant-TW', path: '/zh/' },
   { id: 'ja', label: '日本語', html: 'ja', path: '/ja/' },
 ];
 
@@ -14,7 +14,7 @@ export const home = 'https://elilin.dev';
 type Game = { id: 'apex' | 'lol' | 'val'; name: string; genre: string };
 
 export type Strings = {
-  title: string; description: string; skip: string; langLabel: string;
+  title: string; description: string; skip: string; langLabel: string; settings: string;
   kicker: string; lead: string; watchTwitch: string; watchYoutube: string;
   playerH: string; playerNote: string; playerLabel: string;
   gamesH: string; games: Game[];
@@ -27,7 +27,7 @@ export const strings: Record<Lang, Strings> = {
   en: {
     title: 'Eli · Live',
     description: 'Eli streams Apex Legends, League of Legends and Valorant on Twitch and YouTube.',
-    skip: 'Skip to content', langLabel: 'Language',
+    skip: 'Skip to content', langLabel: 'Language', settings: 'Settings',
     kicker: 'Streaming on Twitch and YouTube',
     lead: 'Apex, League and Valorant. Come hang out in chat.',
     watchTwitch: 'Watch on Twitch', watchYoutube: 'YouTube channel',
@@ -48,7 +48,7 @@ export const strings: Record<Lang, Strings> = {
   zh: {
     title: 'Eli · 實況',
     description: 'Eli 在 Twitch 和 YouTube 實況 Apex 英雄、英雄聯盟和特戰英豪。',
-    skip: '跳到主要內容', langLabel: '語言',
+    skip: '跳到主要內容', langLabel: '語言', settings: '設定',
     kicker: '在 Twitch 和 YouTube 開台',
     lead: 'Apex、LoL、瓦。來聊天室一起玩。',
     watchTwitch: '到 Twitch 看', watchYoutube: 'YouTube 頻道',
@@ -69,7 +69,7 @@ export const strings: Record<Lang, Strings> = {
   ja: {
     title: 'Eli · 配信',
     description: 'Eli は Twitch と YouTube で Apex Legends、リーグ・オブ・レジェンド、VALORANT を配信しています。',
-    skip: '本文へ移動', langLabel: '言語',
+    skip: '本文へ移動', langLabel: '言語', settings: '設定',
     kicker: 'Twitch と YouTube で配信中',
     lead: 'Apex、LoL、VALORANT。チャットで気軽に話しかけてください。',
     watchTwitch: 'Twitch で見る', watchYoutube: 'YouTube チャンネル',

@@ -1,6 +1,7 @@
 ---
 import '../styles/stream.css';
 import { strings, langs, twitch, twitchChannel, youtube, home, type Lang } from '../i18n/strings';
+import Icon from './Icon.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -51,11 +52,21 @@ const marquee = t.games.map((g) => g.name);
     <header class="top">
       <div class="wrap top__in">
         <a class="mark" href={here.path} lang="en">ELI<span>.live</span></a>
-        <nav class="langs" aria-label={t.langLabel}>
-          {langs.map((l) => (
-            <a href={l.path} hreflang={l.html} lang={l.html} data-lang={l.id} aria-current={l.id === lang ? 'page' : undefined}>{l.label}</a>
-          ))}
-        </nav>
+        <button class="gear" type="button" popovertarget="settings" aria-label={t.settings} title={t.settings}>
+          <svg class="gear__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+        <div class="settings" id="settings" popover>
+          <p class="settings__h">{t.settings}</p>
+          <div class="setting">
+            <label class="setting__label" for="lang-select"><Icon name="globe" size={18} />{t.langLabel}</label>
+            <span class="select">
+              <select id="lang-select" data-lang-select>
+                {langs.map((l) => <option value={l.path} data-lang={l.id} lang={l.html} selected={l.id === lang}>{l.label}</option>)}
+              </select>
+              <Icon name="chevron" size={18} />
+            </span>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -133,8 +144,12 @@ const marquee = t.games.map((g) => g.name);
     </footer>
 
     <script>
-      document.querySelectorAll<HTMLAnchorElement>('.langs a[data-lang]').forEach((a) => {
-        a.addEventListener('click', () => { try { localStorage.setItem('lang', a.dataset.lang ?? 'en'); } catch {} });
+      // Language dropdown: remember the pick, then go to that language's page.
+      const langSelect = document.querySelector<HTMLSelectElement>('[data-lang-select]');
+      langSelect?.addEventListener('change', () => {
+        const opt = langSelect.selectedOptions[0];
+        try { localStorage.setItem('lang', opt.dataset.lang ?? 'en'); } catch {}
+        location.href = langSelect.value;
       });
 
       // Twitch's player only runs on hosts named in `parent`, so build it here with this page's own host.
