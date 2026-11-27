@@ -1,0 +1,159 @@
+---
+import '../styles/stream.css';
+import { strings, langs, twitch, twitchChannel, youtube, home, type Lang } from '../i18n/strings';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = strings[lang];
+const here = langs.find((l) => l.id === lang)!;
+const cjk: Partial<Record<Lang, string>> = {
+  zh: '&family=Noto+Sans+TC:wght@400;500;700;900',
+  ja: '&family=Noto+Sans+JP:wght@400;500;700;900',
+};
+const abs = (p: string) => new URL(p, Astro.site).href;
+const marquee = t.games.map((g) => g.name);
+---
+
+<html lang={here.html}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0d0e12" />
+    <title>{t.title}</title>
+    <meta name="description" content={t.description} />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={abs(here.path)} />
+    <link rel="canonical" href={abs(here.path)} />
+    {langs.map((l) => <link rel="alternate" hreflang={l.html} href={abs(l.path)} />)}
+    <link rel="alternate" hreflang="x-default" href={abs('/')} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href={`https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600${cjk[lang] ?? ''}&display=swap`} rel="stylesheet" />
+    {lang === 'en' && (
+      <script is:inline>
+        try {
+          const saved = localStorage.getItem('lang');
+          const pref = (navigator.languages || [navigator.language]).map((l) => l.toLowerCase());
+          const first = saved || pref.find((l) => l.startsWith('zh') || l.startsWith('ja') || l.startsWith('en')) || 'en';
+          if (first.startsWith('zh')) location.replace('/zh/');
+          else if (first.startsWith('ja')) location.replace('/ja/');
+        } catch (e) {}
+      </script>
+    )}
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+
+    <header class="top">
+      <div class="wrap top__in">
+        <a class="mark" href={here.path} lang="en">ELI<span>.live</span></a>
+        <nav class="langs" aria-label={t.langLabel}>
+          {langs.map((l) => (
+            <a href={l.path} hreflang={l.html} lang={l.html} data-lang={l.id} aria-current={l.id === lang ? 'page' : undefined}>{l.label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="wrap hero__in">
+          <p class="kicker">{t.kicker}</p>
+          <h1 class="hero__name" lang="en" aria-label="Eli">
+            <span class="hero__solid" aria-hidden="true">ELI</span>
+            <span class="hero__ghost" aria-hidden="true">ELI</span>
+          </h1>
+          <p class="lead">{t.lead}</p>
+          <div class="actions">
+            <a class="btn btn--twitch" href={twitch} rel="me noopener" target="_blank">{t.watchTwitch}</a>
+            <a class="btn btn--yt" href={youtube} rel="me noopener" target="_blank">{t.watchYoutube}</a>
+          </div>
+        </div>
+        <div class="marquee" aria-hidden="true">
+          <div class="marquee__track">
+            {[0, 1, 2, 3].map(() => marquee.map((m) => <span>{m}</span>))}
+          </div>
+        </div>
+      </section>
+
+      <section class="player" aria-labelledby="player-h">
+        <div class="wrap">
+          <h2 id="player-h">{t.playerH}</h2>
+          <div class="screen" data-twitch={twitchChannel} data-label={t.playerLabel}>
+            <a class="screen__fallback" href={twitch} rel="noopener" target="_blank">{t.watchTwitch}</a>
+          </div>
+          <p class="note">{t.playerNote}</p>
+        </div>
+      </section>
+
+      <section class="games" aria-labelledby="games-h">
+        <div class="wrap">
+          <h2 id="games-h">{t.gamesH}</h2>
+          <ul class="games__list">
+            {t.games.map((g, i) => (
+              <li class={`game game--${g.id}`}>
+                <span class="game__n" aria-hidden="true">0{i + 1}</span>
+                <h3>{g.name}</h3>
+                <p>{g.genre}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section class="schedule" aria-labelledby="sched-h">
+        <div class="wrap schedule__in">
+          <h2 id="sched-h">{t.scheduleH}</h2>
+          <p class="schedule__big">{t.scheduleBig}</p>
+          <p class="schedule__p">{t.scheduleP}</p>
+          <a class="btn btn--twitch" href={twitch} rel="noopener" target="_blank">{t.follow}</a>
+        </div>
+      </section>
+
+      <section class="where" aria-labelledby="where-h">
+        <div class="wrap">
+          <h2 id="where-h">{t.whereH}</h2>
+          <ul class="links">
+            <li><a class="link link--twitch" href={twitch} rel="me noopener" target="_blank"><span class="link__name">Twitch</span><span class="link__handle">twitch.tv/elideusu</span><span class="link__note">{t.twitchNote}</span></a></li>
+            <li><a class="link link--yt" href={youtube} rel="me noopener" target="_blank"><span class="link__name">YouTube</span><span class="link__handle">@eliえり</span><span class="link__note">{t.youtubeNote}</span></a></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot__in">
+        <a href={home} rel="me">{t.foot.home}</a>
+        <a href="#top">{t.foot.top}</a>
+      </div>
+    </footer>
+
+    <script>
+      document.querySelectorAll<HTMLAnchorElement>('.langs a[data-lang]').forEach((a) => {
+        a.addEventListener('click', () => { try { localStorage.setItem('lang', a.dataset.lang ?? 'en'); } catch {} });
+      });
+
+      // Twitch's player only runs on hosts named in `parent`, so build it here with this page's own host.
+      const screen = document.querySelector<HTMLElement>('[data-twitch]');
+      if (screen) {
+        const load = () => {
+          const f = document.createElement('iframe');
+          f.src = `https://player.twitch.tv/?channel=${screen.dataset.twitch}&parent=${location.hostname}&muted=true&autoplay=false`;
+          f.title = screen.dataset.label ?? 'Twitch';
+          f.allowFullscreen = true;
+          f.loading = 'lazy';
+          screen.append(f);
+          screen.classList.add('is-loaded');
+        };
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: '300px' });
+          io.observe(screen);
+        } else load();
+      }
+    </script>
+  </body>
+</html>
