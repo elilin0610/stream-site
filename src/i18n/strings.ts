@@ -31,7 +31,7 @@ export const strings: Record<Lang, Strings> = {
     kicker: 'Streaming on Twitch and YouTube',
     lead: 'Apex, League and Valorant. Come hang out in chat.',
     watchTwitch: 'Watch on Twitch', watchYoutube: 'YouTube channel',
-    playerH: 'On air', playerNote: 'If Eli is offline, the player shows the channel instead.', playerLabel: 'Eli’s Twitch stream',
+    playerH: 'Watch here', playerNote: 'If Eli is offline, the player shows the channel instead.', playerLabel: 'Eli’s Twitch stream',
     gamesH: 'What I play',
     games: [
       { id: 'apex', name: 'Apex Legends', genre: 'Battle royale' },
@@ -52,7 +52,7 @@ export const strings: Record<Lang, Strings> = {
     kicker: '在 Twitch 和 YouTube 開台',
     lead: 'Apex、LoL、瓦。來聊天室一起玩。',
     watchTwitch: '到 Twitch 看', watchYoutube: 'YouTube 頻道',
-    playerH: '直播中', playerNote: '沒開台的時候，這裡會顯示頻道頁面。', playerLabel: 'Eli 的 Twitch 直播',
+    playerH: '在這裡看', playerNote: '沒開台的時候，這裡會顯示頻道頁面。', playerLabel: 'Eli 的 Twitch 直播',
     gamesH: '我玩什麼',
     games: [
       { id: 'apex', name: 'Apex 英雄', genre: '大逃殺' },
@@ -73,7 +73,7 @@ export const strings: Record<Lang, Strings> = {
     kicker: 'Twitch と YouTube で配信中',
     lead: 'Apex、LoL、VALORANT。チャットで気軽に話しかけてください。',
     watchTwitch: 'Twitch で見る', watchYoutube: 'YouTube チャンネル',
-    playerH: 'オンエア', playerNote: 'オフラインのときはチャンネルが表示されます。', playerLabel: 'Eli の Twitch 配信',
+    playerH: 'ここで見る', playerNote: 'オフラインのときはチャンネルが表示されます。', playerLabel: 'Eli の Twitch 配信',
     gamesH: 'プレイしているゲーム',
     games: [
       { id: 'apex', name: 'Apex Legends', genre: 'バトルロイヤル' },
